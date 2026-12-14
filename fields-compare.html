@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN" class="noth-edition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数字发展 · 五域光学雕塑完整套装（全 5 域横竖双构图）与多方案对比 | 数字中国</title>
+    <link rel="icon" href="/committee/brand-icon.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/responsive-mobile-DUSXCnbz.css" />
+    <link rel="stylesheet" href="/assets/main-B-wf1Z5R.css" />
+    <style>
+      html, body {
+        background: #000000 !important;
+        color: #f5f3f0;
+        overflow-x: hidden;
+      }
+      .compare-bar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: rgba(8, 8, 10, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px clamp(16px, 4vw, 56px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 20px;
+      }
+      .compare-brand-title {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #fff;
+      }
+      .compare-brand-sub {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.56);
+        margin-top: 2px;
+      }
+      .compare-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .compare-pill {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 12px;
+        line-height: 1;
+        padding: 9px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+      .compare-pill:hover,
+      .compare-pill.is-primary {
+        background: #9b1426;
+        border-color: #c41e3a;
+        color: #ffffff;
+      }
+      .compare-sync-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .compare-sync-label {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.52);
+        padding: 0 8px 0 10px;
+      }
+      .compare-sync-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        padding: 6px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+      .compare-sync-btn.is-active,
+      .compare-sync-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+      }
+      .compare-wrap {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 28px clamp(16px, 4vw, 56px) 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 64px;
+      }
+      .compare-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding-top: 12px;
+      }
+      .compare-divider::before,
+      .compare-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .compare-option {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        scroll-margin-top: 84px;
+      }
+      .compare-option-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-bottom: 18px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .compare-kicker {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #d1344b;
+        margin: 0 0 8px;
+        font-variant-numeric: tabular-nums;
+      }
+      .compare-heading {
+        font-size: clamp(22px, 2.5vw, 32px);
+        font-weight: 600;
+        margin: 0;
+        color: #ffffff;
+        letter-spacing: -0.01em;
+      }
+      .compare-desc {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.72);
+        max-width: 790px;
+        margin: 8px 0 0;
+      }
+      .compare-tag {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 6px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .compare-tag.is-rec {
+        border-color: rgba(196, 30, 58, 0.65);
+        background: rgba(155, 20, 38, 0.24);
+        color: #ffd7dc;
+      }
+      .works.compare-option .field-gallery {
+        margin-top: 0 !important;
+      }
+      .compare-option .field-panel-more {
+        pointer-events: none;
+        opacity: 0.85;
+      }
+      .compare-option.has-scrim .field-panel-hit::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        background:
+          linear-gradient(to bottom, rgba(8, 9, 12, 0.46) 0%, rgba(8, 9, 12, 0.14) 16%, transparent 32%),
+          linear-gradient(to top, rgba(8, 9, 12, 0.78) 0%, rgba(8, 9, 12, 0.34) 24%, transparent 48%);
+      }
+      .compare-option.has-scrim .field-panel.is-active .field-panel-hit::after {
+        background:
+          radial-gradient(ellipse 38% 24% at 0% 0%, rgba(8, 9, 12, 0.42) 0%, transparent 100%),
+          linear-gradient(to top, rgba(8, 9, 12, 0.72) 0%, rgba(8, 9, 12, 0.22) 26%, transparent 48%);
+      }
+      .compare-option.has-scrim .field-panel-head,
+      .compare-option.has-scrim .field-panel-rail,
+      .compare-option.has-scrim .field-panel-body {
+        z-index: 3;
+      }
+      .compare-option.has-scrim .field-panel-index {
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.68);
+      }
+      .compare-option.has-light-scrim .field-panel:not(.is-active) .field-panel-hit img {
+        filter: brightness(0.9) saturate(1.04);
+      }
+      .compare-option.has-light-scrim .field-panel-hit::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        background:
+          linear-gradient(to bottom, rgba(10, 12, 16, 0.56) 0%, rgba(10, 12, 16, 0.2) 18%, transparent 36%),
+          linear-gradient(to top, rgba(10, 12, 16, 0.84) 0%, rgba(10, 12, 16, 0.42) 26%, transparent 52%);
+      }
+      .compare-option.has-light-scrim .field-panel.is-active .field-panel-hit::after {
+        background:
+          radial-gradient(ellipse 34% 22% at 0% 0%, rgba(10, 12, 16, 0.46) 0%, transparent 100%),
+          radial-gradient(ellipse 56% 42% at 0% 100%, rgba(10, 12, 16, 0.68) 0%, rgba(10, 12, 16, 0.24) 62%, transparent 100%),
+          linear-gradient(to top, rgba(10, 12, 16, 0.72) 0%, rgba(10, 12, 16, 0.22) 24%, transparent 46%);
+      }
+      .compare-option.has-light-scrim .field-panel-head,
+      .compare-option.has-light-scrim .field-panel-rail,
+      .compare-option.has-light-scrim .field-panel-body {
+        z-index: 3;
+      }
+      .compare-option.has-light-scrim .field-panel-index,
+      .compare-option.has-light-scrim .field-panel-rail,
+      .compare-option.has-light-scrim .field-panel-body h3,
+      .compare-option.has-light-scrim .field-panel-body .field-summary {
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.52);
+      }
+      /* 五域光学雕塑：真·无灰蒙版高透展柜 + 横竖双构图平滑淡切 */
+      .compare-option.has-gallery-glass .field-panel:not(.is-active) .field-panel-hit img,
+      .compare-option.has-gallery-glass .field-panel.is-active .field-panel-hit img {
+        filter: none !important;
+      }
+      .compare-option.has-gallery-glass .field-panel-hit img.field-img-wide,
+      .compare-option.has-gallery-glass .field-panel-hit img.field-img-rail {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .compare-option.has-gallery-glass .field-panel:not(.is-active) .field-panel-hit img.field-img-wide {
+        opacity: 0;
+      }
+      .compare-option.has-gallery-glass .field-panel:not(.is-active) .field-panel-hit img.field-img-rail {
+        opacity: 1;
+      }
+      .compare-option.has-gallery-glass .field-panel.is-active .field-panel-hit img.field-img-wide {
+        opacity: 1;
+      }
+      .compare-option.has-gallery-glass .field-panel.is-active .field-panel-hit img.field-img-rail {
+        opacity: 0;
+      }
+      @media (max-width: 900px) {
+        .compare-option.has-gallery-glass .field-panel .field-panel-hit img.field-img-wide {
+          opacity: 1 !important;
+        }
+        .compare-option.has-gallery-glass .field-panel .field-panel-hit img.field-img-rail {
+          opacity: 0 !important;
+        }
+      }
+      .compare-option.has-gallery-glass .field-panel-hit::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        /* 收起态：中段 18%~74% 完全 0 压暗，仅最顶与最底保留局部文字护底 */
+        background:
+          linear-gradient(to bottom, rgba(10, 12, 16, 0.44) 0%, rgba(10, 12, 16, 0.14) 13%, transparent 22%),
+          linear-gradient(to top, rgba(10, 12, 16, 0.72) 0%, rgba(10, 12, 16, 0.28) 18%, transparent 30%);
+      }
+      .compare-option.has-gallery-glass .field-panel.is-active .field-panel-hit::after {
+        /* 展开态：主体区域完全无灰膜，仅左下角文案区 + 左上角角标做柔和局部对比护底 */
+        background:
+          radial-gradient(ellipse 26% 18% at 0% 0%, rgba(10, 12, 16, 0.36) 0%, transparent 100%),
+          radial-gradient(ellipse 52% 38% at 0% 100%, rgba(10, 12, 16, 0.66) 0%, rgba(10, 12, 16, 0.22) 60%, transparent 100%),
+          linear-gradient(to top, rgba(10, 12, 16, 0.56) 0%, rgba(10, 12, 16, 0.16) 20%, transparent 38%);
+      }
+      .compare-option.has-gallery-glass .field-panel-head,
+      .compare-option.has-gallery-glass .field-panel-rail,
+      .compare-option.has-gallery-glass .field-panel-body {
+        z-index: 3;
+      }
+      .compare-option.has-gallery-glass .field-panel-index,
+      .compare-option.has-gallery-glass .field-panel-rail,
+      .compare-option.has-gallery-glass .field-panel-body h3,
+      .compare-option.has-gallery-glass .field-panel-body .field-summary {
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.46);
+      }
+      .pilot-switch-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .pilot-switch-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 12.5px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+      .pilot-switch-btn:hover,
+      .pilot-switch-btn.is-active {
+        background: #9b1426;
+        border-color: #c41e3a;
+        color: #ffffff;
+      }
+      .pilot-pending-chip {
+        position: absolute;
+        top: 102px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.85);
+        background: rgba(12, 14, 18, 0.56);
+        backdrop-filter: blur(8px);
+        padding: 3px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .field-panel.is-active .pilot-pending-chip {
+        left: auto;
+        right: 20px;
+        top: 20px;
+        transform: none;
+      }
+      .compare-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.56);
+      }
+      .compare-legend span strong {
+        color: rgba(255, 255, 255, 0.86);
+        font-weight: 500;
+      }
+      @media (max-width: 720px) {
+        .compare-bar { padding: 12px 16px; }
+        .compare-sync-label { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="compare-bar">
+      <div>
+        <div class="compare-brand-title">数字发展 · 「五域光学雕塑」已上线正式官网 · 历史方案对照页</div>
+        <div class="compare-brand-sub">当前正式官网首页与详情页已全面切换至顶部「五域光学雕塑」完整套装（可点右上角返回首页查看实机效果）</div>
+      </div>
+      <div class="compare-controls">
+        <div class="compare-sync-group" aria-label="同步切换五大领域">
+          <span class="compare-sync-label">同步展开</span>
+          <button class="compare-sync-btn is-active" type="button" data-sync="0">01 乡村</button>
+          <button class="compare-sync-btn" type="button" data-sync="1">02 培训</button>
+          <button class="compare-sync-btn" type="button" data-sync="2">03 法治</button>
+          <button class="compare-sync-btn" type="button" data-sync="3">04 科技</button>
+          <button class="compare-sync-btn" type="button" data-sync="4">05 经济</button>
+        </div>
+        <a class="compare-pill is-primary" href="#optical-pilot">新·五域光学雕塑（全套）</a>
+        <a class="compare-pill" href="#zcool-a">A 长虹玻璃</a>
+        <a class="compare-pill" href="#zcool-b">B 流体琉璃</a>
+        <a class="compare-pill" href="#zcool-c">C 未来国风</a>
+        <a class="compare-pill" href="#nat-1">地标明亮版</a>
+        <a class="compare-pill" href="/">返回首页 ↗</a>
+      </div>
+    </header>
+
+    <main class="compare-wrap" id="compare-root"></main>
+
+    <script>
+      const FIELDS = [
+        {
+          slug: '01_rural',
+          index: '01',
+          en: 'RURAL REVITALIZATION',
+          zh: '数字乡村振兴',
+          summary: '乡村振兴与数字农业应用。',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5c3-2 6-2 8-1s5 1 8-1"/><path d="M4 14.5c3-2 6-2 8-1s5 1 8-1"/><path d="M12 13V6.5"/><path d="M12 8.5c0-2.5 2-4 4.5-4 0 2.5-1.8 4-4.5 4Z"/><path d="M12 10c0-2-1.8-3.5-4-3.5 0 2 1.5 3.5 4 3.5Z"/></svg>',
+        },
+        {
+          slug: '02_training',
+          index: '02',
+          en: 'DIGITAL TRAINING',
+          zh: '数字培训',
+          summary: '数字技能培训与学习资源共享。',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-2.2-1.6-5.5-2-8-1.5v13c2.5-.5 5.8-.1 8 1.5 2.2-1.6 5.5-2 8-1.5V5c-2.5-.5-5.8-.1-8 1.5Z"/><path d="M12 6.5v13"/></svg>',
+        },
+        {
+          slug: '03_governance',
+          index: '03',
+          en: 'DIGITAL GOVERNANCE',
+          zh: '数字法治',
+          summary: '数字经济中的法治与治理。',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="m5 7.5-2 5.5h4l-2-5.5Z"/><path d="m19 7.5-2 5.5h4l-2-5.5Z"/></svg>',
+        },
+        {
+          slug: '04_technology',
+          index: '04',
+          en: 'DIGITAL TECHNOLOGY',
+          zh: '数字科技',
+          summary: '数字技术的产业应用。',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5"/></svg>',
+        },
+        {
+          slug: '05_economy',
+          index: '05',
+          en: 'DIGITAL ECONOMY',
+          zh: '数字经济',
+          summary: '数字产业化与产业数字化集群发展。',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6.5 15.5V12"/><path d="M12 15.5V9.5"/><path d="M17.5 15.5V6.5"/><path d="m6.5 9.5 4.2-3.2 3.3 2.1L17.5 4.5"/></svg>',
+        },
+      ];
+
+      const OPTIONS = [
+        {
+          id: 'optical-pilot',
+          galleryGlass: true,
+          rec: true,
+          defaultActive: 0,
+          kicker: 'CURRENT LIVE · CODEX × ANTIGRAVITY CO-DESIGN · FULL 5-DOMAIN OPTICAL SCULPTURE SUITE',
+          title: '当前官网在用｜数字中国 · 五域光学雕塑完整套装（全 5 域横竖双构图）',
+          desc: '一穗稻（01 乡村）· 一册书（02 培训）· 一架衡（03 法治）· 一枚芯（04 科技）· 一座产业之城（05 经济）。全套 5 件当代光学雕塑共用 55% 超白光学玻璃 / 30% 雾银瓷白 / 15% 深宝石红点睛材质体系与同一棚拍光源，已正式上线首页与 5 个领域详情页。',
+          tag: '当前正式官网在用',
+          legend: ['01 《生长》光学稻穗 × 瓷白灌水梯田', '02 《启卷》翻动玻璃书页 × 宝石红书脊', '03 《衡》精密雾银等臂天平 × 宝石红支点', '04 《芯》精密半导体芯片封装 × 方形红晶粒', '05 《联城》厂房研发楼群 × 实体红玻璃连廊'],
+          customPanels: {
+            0: { wide: '/noth/compare/opt_01_rural_wide.webp?v=20261214full', rail: '/noth/compare/opt_01_rural_rail.webp?v=20261214full' },
+            1: { wide: '/noth/compare/opt_02_training_wide.webp?v=20261214full', rail: '/noth/compare/opt_02_training_rail.webp?v=20261214full' },
+            2: { wide: '/noth/compare/opt_03_governance_wide.webp?v=20261214full', rail: '/noth/compare/opt_03_governance_rail.webp?v=20261214full' },
+            3: { wide: '/noth/compare/opt_04_technology_wide.webp?v=20261214full', rail: '/noth/compare/opt_04_technology_rail.webp?v=20261214full' },
+            4: { wide: '/noth/compare/opt_05_economy_wide.webp?v=20261214full', rail: '/noth/compare/opt_05_economy_rail.webp?v=20261214full' },
+          },
+        },
+        { divider: '以下为上一轮站酷 / 花瓣纯抽象 A / B / C 方案对照' },
+        {
+          id: 'zcool-a',
+          prefix: 'zcola_',
+          lightScrim: true,
+          kicker: 'DEMO A · ZCOOL FLUTED OPTICAL GLASS × CHINA-RED REFRACTION',
+          title: '方向 A｜站酷长虹玻璃 × 光学折射切片（纯抽象版对照）',
+          desc: '参考站酷《几何玻璃折射》C4D + Octane 工艺：瓷白浅银日光空间 + 竖向长虹压花玻璃与渐变磨砂屏，把后方的中国红光学体拉出极有节奏的竖向折射光纹。',
+          tag: '纯抽象 A 对照',
+          legend: ['01 等高线层波 × 长虹玻璃红河', '02 悬浮光阶 × 长虹折射红棱', '03 银玻对称矩屏 × 红晶基准轴', '04 精密透镜环 × 竖条折射红晶', '05 液态银红双弧 × 长虹光幕'],
+        },
+        {
+          id: 'zcool-b',
+          prefix: 'zcolb_',
+          lightScrim: true,
+          rec: true,
+          kicker: 'NEW DEMO B · HUABAN HIGH-KEY C4D FLUID GLASS × CAUSTIC RIPPLES',
+          title: '方向 B｜花瓣高明度 C4D 流体琉璃 × 悬浮光学涟漪（一线科技官网风）',
+          desc: '参考花瓣「科技 抽象 玻璃 C4D」与站酷《钛动科技》高明度珍珠白空气感：彻底去掉石台底座，全部做成失重悬浮的清透流体玻璃、莫比乌斯光带与同心涟漪环，内蕴中国红光学流脉并在纯白空间投出细腻焦散光斑。',
+          tag: '新 Demo B · 最轻盈通透现代',
+          legend: ['01 悬浮流体玻璃大地波 × 红光脉', '02 旋升透明莫比乌斯光带 × 红芯', '03 同心悬浮玻璃涟漪环 × 红晶核', '04 多轴晶体陀螺环 × 红银色散', '05 双股流体琉璃丝带 × 焦散光弧'],
+        },
+        {
+          id: 'zcool-c',
+          prefix: 'zcolc_',
+          lightScrim: true,
+          rec: true,
+          kicker: 'NEW DEMO C · NEO-ORIENTAL PORCELAIN VOID × GOSSAMER GLASS & PARTICLES',
+          title: '方向 C｜未来国风 · 玉白留白 × 琉璃薄片与红银粒子流（东方当代美学）',
+          desc: '融合站酷「数字中国 / 粒子水墨」与花瓣「未来国风」东方当代审美：在宣纸白与淡青玉白大留白空间里，用极薄磨砂琉璃片、1px 极细银线与朱砂红微粒子流转译山水、折扇、拱廊与丝路绸带，既有国家级庄重留白又零土味。',
+          tag: '新 Demo C · 东方留白辨识度最高',
+          legend: ['01 当代千里江山琉璃层 × 朱红丝带', '02 玉白琉璃折扇 × 银轨红粒', '03 淡青琉璃对称拱廊 × 朱红光柱', '04 红银粒子凝晶 × 银线星环', '05 飞天丝路红玉双绸 × 微光粒子'],
+        },
+        { divider: '以下为上一轮方案与当前线上首页对照' },
+        {
+          id: 'abs-bright',
+          prefix: 'abs_',
+          scrim: true,
+          kicker: 'PREVIOUS ABSTRACT · ARCHITECTURAL SCULPTURE EDITION',
+          title: '上一版抽象｜暖白洞石雕塑 × 红水晶版（偏展柜摆件感，用于对比）',
+          desc: '上一轮制作的暖白洞石与红水晶雕塑概念版，可与上方 A / B / C 三个站酷/花瓣轻盈光学方向直接对比空间通透度。',
+          tag: '上一版抽象对照',
+          legend: ['01 等高线洞石 × 红水晶水脉', '02 螺旋磨砂光阶 × 红晶棱核', '03 对称石钛柱碑 × 红晶衡轴', '04 精密石英晶格 × 红晶算核', '05 钛金流动波带 × 红晶浪拱'],
+        },
+        {
+          id: 'nat-1',
+          prefix: 'nat1_',
+          scrim: true,
+          kicker: 'ARCHIVE · NATIONAL LANDMARKS BRIGHT EDITION',
+          title: '历史方案｜五大国家级地标原型 · 明亮原色版（AI 生成对照）',
+          desc: '此前版本的 5 张明亮地标原型图（北大荒农机、实训大厅、现代法院、雄安之眼、自动化码头），留存作对比参考。',
+          tag: '历史方案对照',
+        },
+        {
+          id: 'nat-3',
+          prefix: 'nat3_',
+          scrim: true,
+          kicker: 'REAL PHOTOGRAPHY · WIKIMEDIA CC ARCHIVE',
+          title: '真实实拍版｜100% 正版真实历史实拍原片（Wikimedia CC）',
+          desc: '全部为真实历史实拍照片：中国现代设施农业温室、上海 WAIC 2025 现场、最高人民法院第四巡回法庭、广州天河二号国家超算真机房、上海洋山深水港。',
+          tag: '100% 真实拍摄原片',
+        },
+        { divider: '以下保留过往暗调方案方便对照' },
+        {
+          id: 'option-a',
+          prefix: 'opta_',
+          kicker: 'ARCHIVE A · DARK EDITORIAL CINEMA',
+          title: '暗调方案 A｜暗调电影级实景纪实 × 单点中国红',
+          desc: '偏国际电影画册风的低饱和黑曜石暗调概念系列。',
+          tag: '暗调参考',
+        },
+        {
+          id: 'option-b',
+          prefix: 'optb_',
+          kicker: 'ARCHIVE B · OBSIDIAN MUSEUM DIORAMA',
+          title: '暗调方案 B｜博物馆级黑曜石微缩沙盘 × 宝石红琉璃雕塑',
+          desc: '黑曜石台座微缩建筑沙盘 + 宝石红琉璃雕塑系列。',
+          tag: '微缩模型参考',
+        },
+        {
+          id: 'option-c',
+          prefix: 'optc_',
+          kicker: 'ARCHIVE C · ORBITAL TELEMETRY & MACRO',
+          title: '暗调方案 C｜极简卫星遥感夜景 × 超微距硬科技器物',
+          desc: '深暗极简遥感等高线与硬科技微距系列。',
+          tag: '暗调抽象参考',
+        },
+      ];
+
+      const root = document.getElementById('compare-root');
+
+      OPTIONS.forEach((opt, optIdx) => {
+        if (opt.divider) {
+          const div = document.createElement('div');
+          div.className = 'compare-divider';
+          div.textContent = opt.divider;
+          root.appendChild(div);
+          return;
+        }
+        const sec = document.createElement('section');
+        const scrimCls = opt.galleryGlass ? ' has-gallery-glass' : opt.lightScrim ? ' has-light-scrim' : opt.scrim ? ' has-scrim' : '';
+        sec.className = `works dark-section compare-option${scrimCls}`;
+        sec.id = opt.id;
+        const activeStart = typeof opt.defaultActive === 'number' ? opt.defaultActive : 0;
+        sec.innerHTML = `
+          <div class="compare-option-head">
+            <div>
+              <p class="compare-kicker">${opt.kicker}</p>
+              <h2 class="compare-heading">${opt.title}</h2>
+              <p class="compare-desc">${opt.desc}</p>
+              ${opt.legend ? `<div class="compare-legend">${opt.legend.map((t) => { const sp = t.indexOf(' '); return sp > 0 ? `<span><strong>${t.slice(0, sp)}</strong> ${t.slice(sp + 1)}</span>` : `<span>${t}</span>`; }).join('')}</div>` : ''}
+              ${opt.pilotControls ? `
+                <div class="pilot-switch-row" data-pilot-controls="${opt.id}">
+                  <button class="pilot-switch-btn is-active" type="button" data-pilot-idx="2">展开 03 数字法治（右侧同步看 05 竖条）</button>
+                  <button class="pilot-switch-btn" type="button" data-pilot-idx="4">展开 05 数字经济（左侧同步看 03 天平竖条）</button>
+                </div>
+              ` : ''}
+            </div>
+            <span class="compare-tag${opt.rec ? ' is-rec' : ''}">${opt.tag}</span>
+          </div>
+          <div class="field-gallery" data-compare-gallery="${opt.id}">
+            ${FIELDS.map((f, idx) => {
+              const cp = opt.customPanels && opt.customPanels[idx];
+              const wideSrc = cp ? cp.wide : `/noth/compare/${opt.prefix}${f.slug}.webp?v=20261214zcool`;
+              const railSrc = cp && cp.rail ? cp.rail : null;
+              const imgsHtml = railSrc
+                ? `<img class="field-img-wide" src="${wideSrc}" alt="${opt.title} - ${f.zh}（展开）" width="960" height="720" loading="eager" decoding="async" /><img class="field-img-rail" src="${railSrc}" alt="${opt.title} - ${f.zh}（收起竖版）" width="384" height="1286" loading="eager" decoding="async" />`
+                : `<img src="${wideSrc}" alt="${opt.title} - ${f.zh}" width="960" height="720" loading="${optIdx < 3 ? 'eager' : 'lazy'}" decoding="async" />`;
+              const pendingHtml = cp && cp.pending ? `<span class="pilot-pending-chip">${cp.pending}</span>` : '';
+              return `
+              <article class="field-panel${idx === activeStart ? ' is-active' : ''}" data-idx="${idx}">
+                <button class="field-panel-hit" type="button" aria-expanded="${idx === activeStart ? 'true' : 'false'}" aria-label="${f.zh}">
+                  ${imgsHtml}
+                  ${pendingHtml}
+                  <span class="field-panel-head">
+                    <span class="field-panel-icon" aria-hidden="true">${f.icon}</span>
+                    <span class="field-panel-index">${f.index}</span>
+                  </span>
+                  <span class="field-panel-rail">${f.zh}</span>
+                </button>
+                <div class="field-panel-body">
+                  <p class="mono-label">${f.en}</p>
+                  <h3>${f.zh}</h3>
+                  <p class="field-summary">${f.summary}</p>
+                  <span class="field-panel-more">了解领域 <span aria-hidden="true">↗</span></span>
+                </div>
+              </article>
+            `;
+            }).join('')}
+          </div>
+        `;
+        root.appendChild(sec);
+      });
+
+      function setGalleryActive(gallery, idx) {
+        const panels = gallery.querySelectorAll('.field-panel');
+        panels.forEach((panel, i) => {
+          const active = i === idx;
+          panel.classList.toggle('is-active', active);
+          const btn = panel.querySelector('.field-panel-hit');
+          if (btn) btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+        });
+        const gid = gallery.getAttribute('data-compare-gallery');
+        const pilotWrap = document.querySelector(`[data-pilot-controls="${gid}"]`);
+        if (pilotWrap) {
+          pilotWrap.querySelectorAll('[data-pilot-idx]').forEach((b) => {
+            b.classList.toggle('is-active', Number(b.dataset.pilotIdx) === idx);
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-compare-gallery]').forEach((gallery) => {
+        gallery.querySelectorAll('.field-panel').forEach((panel, idx) => {
+          const btn = panel.querySelector('.field-panel-hit');
+          btn.addEventListener('click', () => setGalleryActive(gallery, idx));
+        });
+      });
+
+      document.querySelectorAll('[data-pilot-controls]').forEach((wrap) => {
+        const gid = wrap.getAttribute('data-pilot-controls');
+        const gallery = document.querySelector(`[data-compare-gallery="${gid}"]`);
+        if (!gallery) return;
+        wrap.querySelectorAll('[data-pilot-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => setGalleryActive(gallery, Number(btn.dataset.pilotIdx)));
+        });
+      });
+
+      const syncBtns = document.querySelectorAll('[data-sync]');
+      syncBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.sync);
+          syncBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          document.querySelectorAll('[data-compare-gallery]').forEach((g) => setGalleryActive(g, idx));
+        });
+      });
+    </script>
+  </body>
+</html>

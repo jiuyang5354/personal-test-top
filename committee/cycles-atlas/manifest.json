@@ -1,0 +1,43 @@
+{
+  "version": "fast20261213",
+  "frames": 192,
+  "tile": 576,
+  "flowTile": 144,
+  "maxFlowPx": 18.0,
+  "grid": 4,
+  "atlasPx": 2304,
+  "flowAtlasPx": 576,
+  "atlasCount": 12,
+  "fillRatio": 0.9478,
+  "loadOrder": [
+    0,
+    6,
+    3,
+    9,
+    1,
+    7,
+    4,
+    10,
+    2,
+    8,
+    5,
+    11
+  ],
+  "mobileOrder": [
+    0,
+    6,
+    3,
+    9,
+    1,
+    7,
+    4,
+    10,
+    2,
+    8,
+    5,
+    11
+  ],
+  "colorBytes": 13482148,
+  "flowBytes": 3797061,
+  "uhd4kBase": "/committee/cycles-atlas-4k"
+}

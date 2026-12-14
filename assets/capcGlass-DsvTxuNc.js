@@ -1,0 +1,36 @@
+import"./modulepreload-polyfill-B5Qt9EMX.js";import{S as k,C as U,P as I,M as v,a as F,b as H,c as L,D as N,d as V,W as _,A as O,H as W,e as j,T,f as Y,G as Z,g as B,B as J,h as G,L as z,V as s}from"./vendor-three-CY1uJ_F7.js";function K(){return new L({color:"#ffdfd9",metalness:0,roughness:.075,transmission:1,thickness:.7,ior:1.5,attenuationColor:"#ed101b",attenuationDistance:1.4,envMapIntensity:1.6,clearcoat:.25,clearcoatRoughness:.04,side:N})}function Q(e){const n=new k;n.background=new U("#271317");const l=new I(1,1),i=[{position:[-3,3,3],size:[1.2,5],color:"#fff1e0",intensity:12},{position:[4,1,1],size:[.7,4.5],color:"#ffcbc1",intensity:5},{position:[0,5,-1],size:[5,.8],color:"#fff4e9",intensity:7},{position:[-2,-1,-4],size:[3,2],color:"#ff2415",intensity:4},{position:[2,-4,2],size:[2.5,.4],color:"#ff6652",intensity:3}];for(const{position:t,size:a,color:r,intensity:g}of i){const u=new v(l,new F({color:new U(r).multiplyScalar(g)}));u.position.set(...t),u.scale.set(...a,1),u.lookAt(0,0,0),n.add(u)}const d=new H(e),o=d.fromScene(n,0,.1,20,{size:128});return d.dispose(),l.dispose(),n.children.forEach(t=>t.material.dispose()),o}function $(){const e=new v(new I(20,20),new V({depthWrite:!1,vertexShader:`
+      varying vec2 studioPosition;
+      void main() {
+        studioPosition = position.xy;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,fragmentShader:`
+      varying vec2 studioPosition;
+      void main() {
+        vec2 p = studioPosition;
+        float glow = exp(-length((p - vec2(-1.8, -0.4)) * vec2(0.8, 1.4)));
+        float strip = exp(-pow((p.x + p.y * 0.4 - 1.8) * 2.2, 2.0));
+        vec3 color = vec3(0.022, 0.004, 0.007);
+        color += vec3(0.5, 0.12, 0.08) * glow;
+        color += vec3(0.3, 0.16, 0.13) * strip;
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `}));return e.name="Transmission studio backdrop",e.position.z=-3,e.onBeforeRender=n=>{e.material.colorWrite=n.getRenderTarget()!==null},e}function ee(e){const n=new DataView(e);if(String.fromCharCode(n.getUint8(0),n.getUint8(1),n.getUint8(2),n.getUint8(3))!=="CAPC")throw new Error("Invalid capc-medallion.bin header");const i=n.getUint32(8,!0),d=n.getFloat32(12,!0),o=r=>r+3&-4;let t=16;const a=[];for(let r=0;r<i;r++){const g=n.getUint32(t,!0);t+=4;const u=n.getUint32(t,!0);t+=4;const c=n.getUint32(t,!0)===1;t+=4;const p=g*3,x=new Int16Array(e,t,p);t+=o(x.byteLength);const M=new Int8Array(e,t,p);t+=o(M.byteLength);const m=c?new Uint32Array(e,t,u):new Uint16Array(e,t,u);t+=o(m.byteLength);const S=new Float32Array(p),A=d/32767;for(let w=0;w<p;w++)S[w]=x[w]*A;const f=new Float32Array(p),C=1/127;for(let w=0;w<p;w++)f[w]=M[w]*C;const h=new J;h.setAttribute("position",new G(S,3)),h.setAttribute("normal",new G(f,3)),h.setIndex(new G(c?new Uint32Array(m):new Uint16Array(m),1)),h.computeBoundingSphere(),a.push(h)}return a}function E(e,n,l=128){const i=new z(e,l);i.rotateX(Math.PI/2);const d=i.getAttribute("position"),o=new Float32Array(d.count*2),t=1/(2*n);for(let a=0;a<d.count;a++)o[a*2]=d.getX(a)*t+.5,o[a*2+1]=d.getY(a)*t+.5;return i.setAttribute("uv",new G(o,2)),i}function te(e,n,l){const i=e*.928,d=e*.954,o=e*.976,t=[new s(i,n),new s(o-.014,n),new s(o,n+.016),new s(o,l-.014),new s(d,l+.012),new s(i+.01,l+.014),new s(i,l-.008),new s(i,n)],a=new z(t,144);return a.rotateX(Math.PI/2),a}function ne(e,n,l,i){const d=[new s(e-n,l),new s(e+n,l),new s(e+n,i-.003),new s(e,i+.006),new s(e-n,i-.003),new s(e-n,l)],o=new z(d,128);return o.rotateX(Math.PI/2),o}const b=new URLSearchParams(location.search).get("finish")==="garnet";function oe(e){return new v(new B(e,128),new V({vertexShader:`
+      varying vec2 disc;
+      varying float angle;
+      void main() {
+        disc = uv * 2.0 - 1.0;
+        vec3 view = normalize(-modelViewMatrix[3].xyz);
+        angle = dot(normalize(modelViewMatrix[0].xyz), view);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,fragmentShader:`
+      varying vec2 disc;
+      varying float angle;
+      void main() {
+        float strip = disc.x + 0.38 * disc.y + 0.40 - 1.65 * angle;
+        float softbox = exp(-strip * strip / 0.16);
+        float depth = smoothstep(0.0, 1.0, length(disc));
+        vec3 ruby = mix(vec3(0.16, 0.016, 0.035), vec3(0.065, 0.006, 0.015), depth);
+        gl_FragColor = vec4(ruby + vec3(0.24, 0.09, 0.11) * softbox, 1.0);
+        #include <colorspace_fragment>
+      }`}))}async function ie(){const e=await fetch("/committee/capc-medallion.bin");if(!e.ok)throw new Error("CAPC relief unavailable");const[n,l,i,d]=ee(await e.arrayBuffer()),o=1.72,t=o*.642,a=o*.934,r=.065,g=-.23,u=[new s(t,-r),new s(a-.012,-r),new s(a,-r+.012),new s(a,r-.014),new s(a-.014,r),new s(t+.012,r),new s(t-.01,r-.022),new s(t,-r)],c=E(u,o,128),p=E([new s(0,g),new s(t,g),new s(t,r-.025),new s(0,r-.025)],o),x=te(o,-.18,r+.008),M=ne(t,.013,r-.024,r+.01),m=K();b&&(m.color.set("#d8aebc"),m.roughness=.13,m.envMapIntensity=1.1);const S=new L({color:"#ffffff",transmission:1,ior:1.49,thickness:.13,roughness:.02}),A=b?new L({color:"#72192c",roughness:.43,clearcoat:.18,clearcoatRoughness:.26}):m.clone();b||(A.attenuationDistance=.56);const f=S.clone();f.transmission=.56,f.roughness=.13;const C=b?f.clone():f;b&&(f.transmission=.33,f.roughness=.24,C.transmission=.68,C.roughness=.18);const h=new Z,w=b?oe(t):$();b||(w.geometry.dispose(),w.geometry=new B(t,128)),w.renderOrder=-1,w.position.z=g-.004,h.add(w,new v(p,m),new v(c,S),new v(x,m),new v(M,m));for(const[X,q]of[[n,A],[l,f],[i,f],[d,C]]){const R=new v(X,q);R.position.z=r,h.add(R)}return h}const y=document.querySelector("#stage"),D=document.querySelector("#status"),P=document.querySelector("input");async function se(){const e=new _({antialias:!0});e.setPixelRatio(Math.min(devicePixelRatio,1.75)),e.toneMapping=O,e.toneMappingExposure=1.35,y.append(e.domElement);const n=new k;b&&(n.add(new W("#fff7ee","#886366",1.4)),document.querySelector("header small").textContent="CAPC · 深宝石红玻璃");const l=Q(e);n.environment=l.texture;const i=new j(31,1,.1,40),d=await ie(),o=await new T().loadAsync("/noth/brand-pavilion.webp");o.colorSpace=Y;const t=new v(new I(1,1),new F({map:o,toneMapped:!1}));t.position.z=-4,t.renderOrder=-2,n.add(t,d);const a=()=>e.render(n,i);function r(){const c=y.clientWidth,p=y.clientHeight;e.setSize(c,p,!1),i.aspect=c/p,i.position.z=Math.max(8.2,7.5/i.aspect),i.updateProjectionMatrix();const x=2*(i.position.z-t.position.z)*Math.tan(i.fov*Math.PI/360);t.scale.set(x*i.aspect,x,1);const M=Math.max(c/o.image.width,p/o.image.height);o.repeat.set(c/(M*o.image.width),p/(M*o.image.height)),o.offset.set((1-o.repeat.x)/2,(1-o.repeat.y)/2),a()}function g(c){P.value=String(Math.round(Math.max(-45,Math.min(45,c)))),d.rotation.set(.05,Number(P.value)*Math.PI/180,0),document.querySelector("output").textContent=P.value+"°",a()}let u=null;y.addEventListener("pointerdown",c=>{!c.isPrimary||c.button!==0||(u={x:c.clientX,angle:Number(P.value)},y.setPointerCapture(c.pointerId))}),y.addEventListener("pointermove",c=>{u&&c.isPrimary&&g(u.angle+(c.clientX-u.x)*.24)}),y.addEventListener("lostpointercapture",()=>{u=null}),P.addEventListener("input",()=>g(Number(P.value))),r(),g(Number(P.value)),new ResizeObserver(r).observe(y),D.hidden=!0}se().catch(()=>{D.textContent="会徽加载失败，请刷新或使用支持 WebGL 的浏览器。"});

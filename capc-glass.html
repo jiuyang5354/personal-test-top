@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>中国国际经济技术合作促进会 · 首版红玻璃会徽</title>
+  <link rel="icon" href="/committee/brand-icon.webp" type="image/webp" />
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #251e20; background: #f9f8f5; font: 15px/1.5 system-ui,sans-serif }
+    main { max-width: 1320px; margin: auto; padding: clamp(16px,3vw,44px) }
+    header, footer, label { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+    header, footer { justify-content: space-between }
+    h1 { margin: 0; font-size: clamp(19px,2.3vw,31px); font-weight: 550 }
+    small { color: #75434b }
+    #stage { display: grid; place-items: center; height: clamp(310px,70svh,780px); margin: 18px 0 12px; background: #bfaa96 url('/noth/brand-pavilion.webp') center/cover; touch-action: pan-y; cursor: ew-resize }
+    canvas, #status { grid-area: 1/1 }
+    canvas { width: 100%; height: 100%; min-width: 0; min-height: 0 }
+    #status { z-index: 1; padding: 7px 14px; background: white }
+    input { accent-color: #80172a }
+  </style>
+  <script type="module" crossorigin src="/assets/capcGlass-DsvTxuNc.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-CY1uJ_F7.js">
+</head>
+<body><main>
+  <header><h1>中国国际经济技术合作促进会</h1><small>CAPC · 红玻璃会徽</small></header>
+  <div id="stage" role="img" aria-label="可转动的 CAPC 红玻璃与透明水晶会徽"><span id="status" role="status">加载会徽中…</span></div>
+  <footer><span>横向拖动查看浮雕厚度</span><label>观察角度 <input type="range" min="-45" max="45" value="-9"><output>−9°</output></label></footer>
+</main></body>
+</html>

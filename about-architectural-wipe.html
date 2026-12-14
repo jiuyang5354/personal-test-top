@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字中国 · 园区外景到办公空间过渡小样</title>
+<style>
+*{box-sizing:border-box}
+body,figure{margin:0}
+body{background:#290d15;color:white;font:15px/1.5 system-ui,sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.exterior{position:sticky;top:0;height:100svh;overflow:hidden}
+.facade{position:absolute;inset:0;object-position:50% 60%;filter:brightness(.8)}
+.industry,.living{position:absolute;bottom:15%;left:24%;width:29%;aspect-ratio:4/3}
+.living{bottom:30%;left:64%;width:15%;aspect-ratio:3/4}
+figcaption{margin-top:.5rem}
+.exterior figcaption{position:absolute;bottom:0;padding:.4rem .7rem;background:#23191b}
+.interior{position:relative;display:grid;align-content:center;min-height:116svh;background:#38111c;padding:7vh 0 12vh}
+.photos{position:relative;display:grid;grid-template-columns:22fr 54fr;align-items:end;gap:8%;margin:0 10% 0 16%}
+.photos img{aspect-ratio:1;height:auto}
+.photos .workspace img{aspect-ratio:1.6}
+.photos figure:first-child{margin-bottom:9%}
+@media(max-width:680px){.industry{left:7%;width:51%}.living{left:66%;width:25%}.photos{grid-template-columns:1fr;margin:0 6%;gap:32px}.photos .workspace{grid-row:1}.photos figure:first-child{width:55%}.interior{padding:10vh 0}}
+@media(prefers-reduced-motion:reduce){.exterior{position:relative}}
+.scroll-action{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:1em;min-height:44px;padding:0 1rem;color:#221a1b;background:#fff;text-decoration:none;border-radius:2px;font-size:14px}
+.scroll-action:focus-visible{outline:3px solid #f66772;outline-offset:3px}
+.enter{bottom:5%;left:6%}
+.back{bottom:4%;right:6%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<main id="start">
+<section class="exterior" aria-label="园区外景">
+<img class="facade" src="./noth/sco-facade-closeup.webp" alt="园区建筑外立面">
+<a class="scroll-action enter" href="#office">进入办公空间 <span aria-hidden="true">↓</span></a>
+<figure class="industry"><img src="./noth/industry-collaboration.webp" alt=""><figcaption>产业协同</figcaption></figure>
+<figure class="living"><img src="./noth/smart-living.webp" alt=""><figcaption>智慧生活</figcaption></figure>
+</section>
+<section id="office" class="interior" aria-label="办公空间"><div class="photos">
+<figure><img src="./noth/office-lounge.webp" alt="会客区"><figcaption>会客与洽谈空间。</figcaption></figure>
+<figure class="workspace"><img src="./noth/office-workspace.webp" alt="临窗办公空间"><figcaption>现代数字办公与协同空间。</figcaption></figure>
+</div><a class="scroll-action back" href="#start">回看外景 <span aria-hidden="true">↑</span></a></section>
+</main>
+</html>
+
+

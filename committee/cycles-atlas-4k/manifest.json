@@ -1,0 +1,42 @@
+{
+  "version": "fast20261213",
+  "frames": 192,
+  "tile": 1024,
+  "flowTile": 256,
+  "maxFlowPx": 32.0,
+  "grid": 4,
+  "atlasPx": 4096,
+  "flowAtlasPx": 1024,
+  "atlasCount": 12,
+  "fillRatio": 0.9478,
+  "loadOrder": [
+    0,
+    6,
+    3,
+    9,
+    1,
+    7,
+    4,
+    10,
+    2,
+    8,
+    5,
+    11
+  ],
+  "mobileOrder": [
+    0,
+    6,
+    3,
+    9,
+    1,
+    7,
+    4,
+    10,
+    2,
+    8,
+    5,
+    11
+  ],
+  "colorBytes": 34787028,
+  "flowBytes": 8828507
+}

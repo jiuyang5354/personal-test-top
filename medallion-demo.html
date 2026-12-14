@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/webp" href="/committee/capc-seal-288.webp" />
+  <title>CAPC 3D 会徽 · 三方案高定材质实时对比</title>
+  <style>
+    :root {
+      --ink: #2a1c19;
+      --ink-muted: #65554e;
+      --hairline: rgb(58 34 28 / 12%);
+      --surface-bar: rgb(250 247 242 / 78%);
+      --accent: #7e0d18;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      color: var(--ink);
+      background: #e6ddd0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-shell {
+      position: relative;
+      min-height: 100svh;
+      width: 100%;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-room {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Minimal Swiss curation topbar */
+    .demo-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 32px;
+      background: var(--surface-bar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .demo-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 180ms ease, border-color 180ms ease;
+      white-space: nowrap;
+    }
+    .demo-back:hover {
+      background: rgb(255 255 255 / 72%);
+      border-color: rgb(58 34 28 / 28%);
+    }
+
+    .demo-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .demo-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgb(42 28 25 / 6%);
+      border: 1px solid var(--hairline);
+    }
+
+    .demo-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font: 500 13px/1 inherit;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .demo-tab:hover {
+      color: var(--ink);
+    }
+    .demo-tab[aria-pressed="true"] {
+      background: #231816;
+      color: #faf7f2;
+      box-shadow: 0 2px 10px rgb(35 24 22 / 18%);
+    }
+
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .demo-reset {
+      appearance: none;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgb(255 255 255 / 50%);
+      color: var(--ink);
+      font: 500 12px/1 inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease;
+    }
+    .demo-reset:hover {
+      background: rgb(255 255 255 / 88%);
+    }
+
+    /* Main stage */
+    .demo-main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 36px 32px;
+    }
+
+    /* 3-UP Comparison Grid */
+    .compare-grid {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .demo-shell[data-mode="focus"] .compare-grid {
+      max-width: none;
+      height: calc(100svh - 65px);
+      display: block;
+      position: relative;
+    }
+    .demo-shell[data-mode="focus"] .demo-main {
+      padding: 0;
+    }
+
+    .variant-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: calc(100svh - 140px);
+      padding: 20px 20px 24px;
+      border-radius: 20px;
+      background: rgb(252 248 242 / 14%);
+      border: 1px solid rgb(58 34 28 / 9%);
+      transition: border-color 220ms ease, background-color 220ms ease;
+    }
+    .variant-card:hover {
+      border-color: rgb(58 34 28 / 22%);
+      background: rgb(252 248 242 / 24%);
+    }
+
+    .demo-shell[data-mode="focus"] .variant-card {
+      display: none;
+    }
+    .demo-shell[data-mode="focus"] .variant-card.is-active {
+      display: flex;
+      min-height: calc(100svh - 65px);
+      height: calc(100svh - 65px);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgb(58 34 28 / 10%);
+    }
+    .demo-shell[data-mode="focus"] .card-top {
+      display: none;
+    }
+
+    .card-code {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-name {
+      margin: 4px 0 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .card-focus-btn {
+      appearance: none;
+      border: 1px solid rgb(58 34 28 / 18%);
+      background: rgb(255 255 255 / 58%);
+      color: var(--ink);
+      font: 500 12px/1 inherit;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .card-focus-btn:hover {
+      background: #231816;
+      color: #faf7f2;
+      border-color: #231816;
+    }
+
+    /* Interactive 3D Viewport inside each card */
+    .card-stage {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      width: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .card-stage:active {
+      cursor: grabbing;
+    }
+
+    .demo-shell[data-mode="focus"] .card-stage {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+    }
+
+    .card-canvas-host {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-shadow {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 76%;
+      translate: -50% 0;
+      width: 62%;
+      max-width: 24rem;
+      height: 3.8rem;
+      pointer-events: none;
+    }
+    .demo-shell[data-mode="focus"] .card-shadow {
+      top: 70%;
+      width: 22rem;
+      height: 4.2rem;
+    }
+
+    .variant-card[data-variant="A"] .card-shadow {
+      background: radial-gradient(ellipse 46% 36% at 50% 50%, rgb(118 16 28 / 22%) 0%, rgb(56 26 24 / 16%) 46%, transparent 82%);
+    }
+    .variant-card[data-variant="B"] .card-shadow {
+      background: radial-gradient(ellipse 48% 36% at 50% 50%, rgb(38 28 24 / 28%) 0%, rgb(64 46 38 / 14%) 52%, transparent 84%);
+    }
+    .variant-card[data-variant="C"] .card-shadow {
+      background: radial-gradient(ellipse 40% 30% at 50% 50%, rgb(124 14 26 / 20%) 0%, rgb(68 58 50 / 12%) 48%, transparent 80%);
+    }
+
+    /* Focus-mode museum editorial framing (1:1 Homepage context) */
+    .focus-chrome {
+      display: none;
+    }
+    .demo-shell[data-mode="focus"] .focus-chrome {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .focus-heading {
+      position: absolute;
+      top: 64px;
+      left: 56px;
+      color: #3a1e20;
+    }
+    .focus-heading strong {
+      display: block;
+      font: 600 clamp(30px, 2.8vw, 44px)/1 Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.02em;
+    }
+    .focus-heading p {
+      margin: 10px 0 0;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+    }
+    .focus-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 36px;
+      translate: -50% 0;
+      text-align: center;
+      color: #473d39;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+    }
+    .focus-caption small {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+    .focus-spec-note {
+      position: absolute;
+      right: 40px;
+      bottom: 36px;
+      max-width: 300px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgb(252 248 242 / 76%);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--hairline);
+      pointer-events: auto;
+    }
+    .focus-spec-note h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .focus-spec-note p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* Footer spec in 3-UP mode */
+    .card-meta {
+      padding-top: 14px;
+      border-top: 1px solid rgb(58 34 28 / 10%);
+    }
+    .demo-shell[data-mode="focus"] .card-meta {
+      display: none;
+    }
+    .card-desc {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card-spec {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgb(42 28 25 / 6%);
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 1120px) {
+      .demo-header {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .demo-tabs {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .demo-tabs::-webkit-scrollbar { display: none; }
+      .demo-tab {
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+      .demo-hint { display: none; }
+      .compare-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .variant-card {
+        min-height: 520px;
+      }
+      .demo-main {
+        padding: 16px;
+      }
+      .focus-heading {
+        top: 24px;
+        left: 20px;
+      }
+      .focus-spec-note {
+        display: none;
+      }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/medallionDemo-xdaMzOoj.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-three-CY1uJ_F7.js">
+</head>
+<body>
+  <div class="demo-shell" data-mode="compare" data-active="A">
+    <img class="demo-room" src="/noth/brand-pavilion.webp" alt="" width="1672" height="941" />
+
+    <header class="demo-header">
+      <div class="demo-brand">
+        <a class="demo-back" href="/">← 返回官网</a>
+        <span class="demo-title">CAPC 3D 会徽 · 三方案高定材质对比</span>
+      </div>
+
+      <nav class="demo-tabs" aria-label="方案视图切换">
+        <button class="demo-tab" type="button" data-view="compare" aria-pressed="true">并排三览</button>
+        <button class="demo-tab" type="button" data-view="A" aria-pressed="false">A · 厚亚克力封存</button>
+        <button class="demo-tab" type="button" data-view="B" aria-pressed="false">B · 高定表盘表镜</button>
+        <button class="demo-tab" type="button" data-view="C" aria-pressed="false">C · 极简光雕水晶</button>
+      </nav>
+
+      <div class="demo-actions">
+        <span class="demo-hint">拖拽自由转角 · 快捷键 0/1/2/3</span>
+        <button class="demo-reset" type="button" data-reset-angle>重置视角</button>
+      </div>
+    </header>
+
+    <main class="demo-main">
+      <div class="compare-grid">
+        <!-- Variant A -->
+        <article class="variant-card is-active" data-variant="A">
+          <div class="card-top">
+            <div>
+              <div class="card-code">01 · OPTION A（推荐）</div>
+              <h2 class="card-name">无色厚亚克力整块封存</h2>
+            </div>
+            <button class="card-focus-btn" type="button" data-focus="A">1:1 展厅细看 ↗</button>
+          </div>
+          <div class="card-stage" data-stage="A">
+            <div class="card-shadow" aria-hidden="true"></div>
+            <div class="card-canvas-host" data-host="A"></div>
+          </div>
+          <div class="card-meta">
+            <p class="card-desc">整块无色水透 PMMA 厚水晶包裹 10% 透明折射留白边，内封暖玉瓷环与勃艮第酒红浮雕，轻晃即见玻璃纵深视差与棱镜色散。</p>
+            <div class="card-specs">
+              <span class="card-spec">IOR 1.49 全包厚壳</span>
+              <span class="card-spec">勃艮第酒红内芯</span>
+              <span class="card-spec">暖玉瓷白底环</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant B -->
+        <article class="variant-card" data-variant="B">
+          <div class="card-top">
+            <div>
+              <div class="card-code">02 · OPTION B</div>
+              <h2 class="card-name">高定表盘 · 弧面蓝宝石表镜</h2>
+            </div>
+            <button class="card-focus-btn" type="button" data-focus="B">1:1 展厅细看 ↗</button>
+          </div>
+          <div class="card-stage" data-stage="B">
+            <div class="card-shadow" aria-hidden="true"></div>
+            <div class="card-canvas-host" data-host="B"></div>
+          </div>
+          <div class="card-meta">
+            <p class="card-desc">CNC 双阶拉丝香槟铂金表圈取代红框，大明火深酒红珐琅盘配抛光银白菱钻时标，表层封覆微弧防眩蓝宝石透明表镜。</p>
+            <div class="card-specs">
+              <span class="card-spec">拉丝香槟铂金圈</span>
+              <span class="card-spec">大明火深酒红珐琅</span>
+              <span class="card-spec">微弧蓝宝石表镜</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant C -->
+        <article class="variant-card" data-variant="C">
+          <div class="card-top">
+            <div>
+              <div class="card-code">03 · OPTION C</div>
+              <h2 class="card-name">极简全透光雕水晶盘</h2>
+            </div>
+            <button class="card-focus-btn" type="button" data-focus="C">1:1 展厅细看 ↗</button>
+          </div>
+          <div class="card-stage" data-stage="C">
+            <div class="card-shadow" aria-hidden="true"></div>
+            <div class="card-canvas-host" data-host="C"></div>
+          </div>
+          <div class="card-meta">
+            <p class="card-desc">去掉外圈白底与红框，全无色透明水晶厚片直透展厅暖洞石墙面；环字化作激光内雕磨砂冰白，仅中心凝聚一滴暗红宝石琉璃芯。</p>
+            <div class="card-specs">
+              <span class="card-spec">全透无色水晶外环</span>
+              <span class="card-spec">激光内雕磨砂白字</span>
+              <span class="card-spec">单点暗红琉璃芯</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1:1 Gallery Focus Chrome -->
+        <div class="focus-chrome" aria-hidden="true">
+          <div class="focus-heading">
+            <strong>DIGITAL CHINA</strong>
+            <p>数字中国，智享生活。</p>
+          </div>
+          <div class="focus-caption">
+            <span>数字中国 · 智享生活</span>
+            <small>DIGITAL CHINA · SMART LIVING</small>
+          </div>
+          <div class="focus-spec-note">
+            <h4 data-focus-title>方案 A · 无色厚亚克力整块封存</h4>
+            <p data-focus-desc>整块无色水透 PMMA 厚水晶包裹 10% 透明折射留白边，内封暖玉瓷环与勃艮第酒红浮雕。</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
